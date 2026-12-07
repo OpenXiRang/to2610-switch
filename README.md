@@ -1,41 +1,41 @@
-# to2610-switch
+<div align="center">
 
-An eight-port 100 Mbps Ethernet switch chip for the ECOS 2610 shuttle. It has no core: it forwards from the moment reset is released, and an SPI host can manage it when there is one.
+<h1>to2610-switch</h1>
 
-![maturity](https://img.shields.io/badge/maturity-simulated-yellow) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
+<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-2E3440?style=flat-square"></a>
+<img alt="lang" src="https://img.shields.io/badge/lang-BSV-4C6A92?style=flat-square">
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-Assembled by [`xirang`](https://github.com/Tape-Out/xirang) from three blocks of the IP library, with no RTL of its own: [`eswitch`](https://github.com/Tape-Out/eswitch), eight ports with 16 learned addresses and port isolation; [`spis`](https://github.com/Tape-Out/spis), an SPI slave that masters the on-chip bus; [`gpio`](https://github.com/Tape-Out/gpio), six pins.
+<sub>Eight-port 100 Mbps Layer-2 Ethernet switch with MAC learning, VLAN support, and SPI management.</sub>
 
-The board wiring, the chip tests and the limits are in [`docs/流片说明.md`](docs/流片说明.md); the tape-out report is generated from that file.
+</div>
 
-## Management
+<hr>
+
+<h3>Architecture</h3>
+
+<div align="center">
+<table>
+<tr><th align="center" valign="middle"><small>Instance</small></th><th align="center" valign="middle"><small>IP</small></th><th align="center" valign="middle"><small>Base Address</small></th></tr>
+<tr><td align="center" valign="middle"><small><code>sw0</code></small></td><td align="center" valign="middle"><small><code>eswitch</code></small></td><td align="center" valign="middle"><small><code>0x10000000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>gpio0</code></small></td><td align="center" valign="middle"><small><code>gpio</code></small></td><td align="center" valign="middle"><small><code>0x10001000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>mgmt</code></small></td><td align="center" valign="middle"><small><code>spis</code></small></td><td align="center" valign="middle"><small><code>-</code></small></td></tr>
+</table>
+</div>
+
+<hr>
+
+<h3>Usage</h3>
 
 ```console
-$ python3 sw/switch.py --ftdi ftdi://ftdi:232h/1 boot        # ageing counted in real seconds
-$ python3 sw/switch.py --spidev 0.0 table                     # learned addresses and their ports
-$ python3 sw/switch.py --spidev 0.0 counters                  # received, sent and dropped frames per port
-$ python3 sw/switch.py --spidev 0.0 isolate 0-3,4-7           # two broadcast domains
-$ python3 sw/switch.py --spidev 0.0 mdio 1 2                  # read register 2 of the PHY at address 1
+$ ran lint to2610-switch
+$ ran asic to2610-switch --no-run
 ```
 
-`sw/spis.py` is the SPI protocol and `sw/switch.py` the register map and the operations. The chip tests drive the chip through these same two files.
+<hr>
 
-## Testing and tape-out
+<h3>License</h3>
 
-```console
-$ ran test to2610-switch                  # the chip tests, on the Verilog file that goes to the shuttle
-$ ran asic to2610-switch                  # to2610_switch.v, ecc at 50 MHz, report.json
-$ ran asic to2610-switch --no-run         # only the Verilog file and ecc.toml
-```
-
-## License
-
-任选其一：
-
-- [MIT](LICENSE-MIT)
-- [Apache 2.0](LICENSE-APACHE)
-- [木兰宽松许可证 第2版](LICENSE-MULAN)
-
-`SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0`
-
-除非另行说明，你提交的贡献按上述三者同时授权，不附加其他条件。
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).
