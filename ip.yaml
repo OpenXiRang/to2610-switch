@@ -1,6 +1,6 @@
 name: to2610-switch
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 identity:
   slug: to2610-switch
   display_name: Eight-port Ethernet switch chip
