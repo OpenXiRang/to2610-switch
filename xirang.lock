@@ -12,7 +12,7 @@ packages:
   kind: ip
   source:
     path: emac
-  digest: sha256:90f6aafe0f30ab74bfbcb52663a18245
+  digest: sha256:5b246ab52d321a1dc52a1489949b38ae
 - name: eswitch
   version: 0.1.0
   kind: ip
